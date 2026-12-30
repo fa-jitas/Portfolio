@@ -182,10 +182,10 @@ document.querySelectorAll('nav a[href^="#"]').forEach(a => {
 
 /* ══ CHAT BUBBLES ══ */
 const bubbles = [
-  { text: 'Hey! 👋' },
-  { text: 'I worked in healthcare, so naturally, I\'ve been drawn towards messy problems and fixing them' },
-  { text: 'Turns out, healthcare had an even messier one:  technology.  Now I\'m here studying HCI' },
-  { text: 'Outside of school, I\'m building products with AI and working towards my puppy\'s trick dog title🐕🏆' },
+  { text: 'im nicole!' },
+  { text: 'before becoming a product designer, i worked in clinical research and social work.' },
+  { text: 'my interest in improving healthcare through technology led me to pursue a master\'s in human-computer interaction.' },
+  { text: 'when i am not at school, i am building my apps with AI or training my puppy for her trick dog title' },
 ];
 
 function typeBubble(container, text, onDone) {
