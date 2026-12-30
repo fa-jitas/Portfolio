@@ -584,6 +584,8 @@ const cases = [
     heroImg: 'images_mp/hero.png',
     slug: 'mentorship-platform',
     hmwFirst: true,
+    problemTitle: 'Problems',
+    hideFlows: true, // Final Designs flow cards (text + images) hidden for now; data kept in `flows`
     label: 'Product Design · UX Research · 2026',
     title: 'UCSC MS HCI Mentorship Platform',
     roleHighlight: 'Product Manager',
@@ -606,7 +608,7 @@ const cases = [
       research: 'Mentorship pairs lost momentum and mentees blamed the matches which led to high drop-off rates.',
       ideation: 'I wrote a PRD with one north star: no more than 25% should need to be reassigned.',
       solution: 'The chair and admin reviews every suggested match before it gets published to mentors and mentees.',
-      reflection: 'Designing within technical constraints',
+      reflection: 'Phase 1 replaces manual mentorship matching with one step.',
     },
     overview: 'The mentor coalition matches UX and HCI professionals from industry and non-profits with students in UC Santa Cruz\'s HCI master\'s program. This case study covers my role as a product manager. I led Phase 1 by writing the PRD, setting the success metrics, and shaping mentor and mentee onboarding and the admin dashboard around the matching algorithm, while managing two design teams and two developers.',
     hmw: 'How might we match mentors and mentees that grow into lasting mentorships by creating an intake process that is easy to manage for the chair of the program, and reflects the up to date information from mentors and mentees?',
@@ -784,8 +786,25 @@ function openCase(i, push = true) {
 
   const subheads = p.subheads || {};
   cs.querySelectorAll('.cs-section-sub').forEach(el => {
-    el.textContent = subheads[el.dataset.sub] || 'Work in progress';
+    const text = subheads[el.dataset.sub] || 'Work in progress';
+    // a subhead with line breaks (e.g. numbered problems) renders one block per line so they can be spaced apart
+    if (text.includes('\n')) {
+      el.textContent = '';
+      text.split('\n').forEach(line => {
+        const span = document.createElement('span');
+        span.className = 'cs-sub-line';
+        span.textContent = line;
+        el.appendChild(span);
+      });
+    } else {
+      el.textContent = text;
+    }
   });
+  const problemTitle = p.problemTitle || 'Problem';
+  const problemHeading = cs.querySelector('#cs-problem h3');
+  const problemNav = cs.querySelector('.cs-sidenav [data-target="cs-problem"]');
+  if (problemHeading) problemHeading.textContent = problemTitle;
+  if (problemNav) problemNav.textContent = problemTitle;
   const factsEl = cs.querySelector('.cs-facts');
   if (factsEl) {
     const toolsHtml = Array.isArray(p.tools) && p.tools.length
@@ -979,7 +998,7 @@ function openCase(i, push = true) {
   const flowsEl = cs.querySelector('.cs-flows');
   flowsEl.className = 'cs-flows' + (p.flowsStyle ? ' ' + p.flowsStyle : '');
   flowsEl.innerHTML = '';
-  const flowData = p.flows || [];
+  const flowData = p.hideFlows ? [] : (p.flows || []);
   const flowMediaHtml = f => {
     const label = (f.alt || f.title || '').replace(/"/g, '&quot;');
     if (/\.(mp4|mov|webm)$/i.test(f.img || '')) {

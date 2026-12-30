@@ -1675,9 +1675,8 @@ footer {
 .cs-hmw {
   margin-top: var(--sp-5);
   padding: var(--sp-5);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 var(--r-md) var(--r-md) 0;
-  background: var(--accent-tint);
+  border-radius: var(--r-md);
+  background: var(--bg2);
 }
 .cs-hmw-label {
   display: block;
@@ -2408,3 +2407,7 @@ footer {
 @media (max-width: 640px) {
   .cs-mvp-features, .cs-mvp-phases, .cs-mvp-compare { grid-template-columns: 1fr; }
 }
+
+/* numbered subhead lines (e.g. Mentorship "1. … 2. …") sit apart from each other */
+.cs-sub-line { display: block; }
+.cs-sub-line + .cs-sub-line { margin-top: var(--sp-3); }
