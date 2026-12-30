@@ -95,7 +95,7 @@ function openPreview(i) {
   const modal = document.getElementById('cs-preview-modal');
   if (!p || !p.preview || !modal) { openCase(i); return; }
   previewIndex = i;
-  previewPage = 0;
+  previewPage = p.preview.defaultPage || 0;
   renderPreview();
   modal.hidden = false;
   modal.classList.add('open');
@@ -352,6 +352,7 @@ const cases = [
     timeline: 'June 2026 – ongoing',
     preview: {
       company: 'FoodLens (founder-led)',
+      defaultPage: 1, // open on the Ray-Ban Meta tab
       role: 'Founder · UX / Product Designer',
       date: 'June 2026 – Present',
       pages: [
@@ -491,8 +492,8 @@ const cases = [
     slug: 'co-op-watch',
     label: 'Interaction Design · UX Research · 2026',
     title: 'Co-op Watch',
-    roleHighlight: 'Interaction Designer',
-    role: ['Interaction Designer', 'UX Researcher', 'Product Management', 'Agentic Front-End Developer'],
+    roleHighlight: 'Product Designer',
+    role: ['Product Designer', 'UX Researcher', 'Product Management', 'Agentic Front-End Developer'],
     team: ['UI Developer', 'UI Designer', 'UX Research', 'Principal Investigator'],
     timeline: 'March 2026 – ongoing',
     preview: {
@@ -599,14 +600,14 @@ const cases = [
     },
     tools: ['Figma', 'Figma MCP', 'Claude Code', 'VS Code', 'GitHub'],
     subheads: {
-      intro: 'An onboarding flow for a HCI master\'s mentorship program that currently matches by hand.',
+      intro: 'A platform that automates mentor–mentee matching while ensuring every mentee gets a mentor that fits their goals.',
       problem: 'The chair manages 30 forms each semester while verifying 50 mentors one at a time.',
       research: 'Mentor and mentee information was missing or out-of-date.',
       ideation: 'Two ways to reduce the amount of time spent on filling in a profile.',
       solution: 'People import their information to fill out their profile.',
       reflection: 'Designing within technical constraints',
     },
-    overview: 'The mentor coalition pairs UX and HCI professionals from industry and non-profit organizations with students in UC Santa Cruz\'s HCI master\'s program. This case study covers the onboarding flow for the platform that automates the matching process.',
+    overview: 'The mentor coalition matches UX and HCI professionals from industry and non-profits with students in UC Santa Cruz\'s HCI master\'s program. This case study covers my role as a product manager. I led Phase 1 by writing the PRD, setting the success metrics, and shaping mentor and mentee onboarding and the admin dashboard around the matching algorithm, while managing two design teams and two developers.',
     hmw: 'Collect mentor and mentee information in a way that stays accurate and can be updated?',
     problem: 'The chair matches mentors and mentees by hand. Mentors never fill out a form at all, so their background has to be looked up on LinkedIn one at a time, around 50 of them. Mentees do submit a form, but by the time matching happens they often don\'t remember what they wrote, and there\'s no way for them to go back and update it.<br><br>The chair ends up matching people based on <span class="cs-highlight">information nobody can confirm is still accurate</span>.',
     problemVisual: { src: 'images_mp/userflow.png', alt: 'User flow of the chair\'s current by-hand matching process.' },
