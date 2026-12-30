@@ -6,13 +6,14 @@
   --ink: #1A0F10;     --ink2: #5A3338;     --ink3: #7A4E52;
   --bg: #FFFFFF;      --bg2: #F8F8F8;      --rule: #E8E8E8;
   /* type */
-  --fs-xs: 14px; --fs-sm: 16px; --fs-body: 18px;
-  --fs-h3: 24px; --fs-h2: 32px; --fs-h1: 56px;
+  --fs-xs: 14px; --fs-sm: 16px; --fs-body: 18px; --fs-read: 17px;
+  --fs-h3: 24px; --fs-h2: 32px; --fs-h1: 40px;
   /* radius */
   --r-xs: 4px; --r-sm: 8px; --r-md: 16px; --r-lg: 24px; --r-pill: 999px;
   /* type extras */
-  --fs-label: 13px;                         /* eyebrows, badges, micro labels */
-  --lh-tight: 1.15; --lh-snug: 1.4; --lh-body: 1.65; --lh-loose: 1.8;
+  --fs-label: 14px;                         /* eyebrows, badges, micro labels (caps) */
+  --fs-h4: 20px;                            /* card / item titles */
+  --lh-tight: 1.15; --lh-snug: 1.4; --lh-body: 1.7; --lh-loose: 1.8;
   --fw-regular: 400; --fw-medium: 600; --fw-bold: 700;
   --ls-label: .08em; --ls-tight: -.02em;
   /* spacing (4px base) */
@@ -87,7 +88,7 @@ body {
   color: var(--ink);
   font-family: 'Lato', sans-serif;
   font-size: var(--fs-sm);
-  line-height: 1.65;
+  line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -115,10 +116,10 @@ header {
 
 .header-name {
   font-family: 'Nunito', sans-serif;
-  font-size: clamp(36px, 7vw, var(--fs-h1));
+  font-size: clamp(32px, 8vw, var(--fs-h1));
   font-weight: var(--fw-bold);
   line-height: 1.0;
-  letter-spacing: 0px;
+  letter-spacing: 0;
   color: var(--ink);
 }
 .header-name em {
@@ -139,8 +140,8 @@ nav ul {
 }
 nav a {
   display: inline-block;
-  font-size: var(--fs-body);
-  font-weight: var(--fw-regular);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
   color: var(--ink3);
   text-decoration: none;
   transition: color .12s, transform .35s cubic-bezier(.34, 1.56, .64, 1);
@@ -245,7 +246,7 @@ section { margin-bottom: var(--sp-8); }
 .wi-left { flex: 1; min-width: 0; }
 .wi-name {
   font-family: 'Nunito', sans-serif;
-  font-size: clamp(var(--fs-sm), 2.5vw, var(--fs-body));
+  font-size: clamp(var(--fs-body), 2.5vw, var(--fs-h4));
   font-weight: var(--fw-medium);
   color: var(--ink);
   display: block;
@@ -352,7 +353,7 @@ footer {
   flex-shrink: 0;
 }
 .chat-contact {
-  font-size: var(--fs-body);
+  font-size: var(--fs-sm);
   font-weight: var(--fw-medium);
   color: var(--ink);
   font-family: -apple-system, 'SF Pro Text', sans-serif;
@@ -372,7 +373,7 @@ footer {
   background: var(--bg2);
   color: #000000;
   font-family: -apple-system, 'SF Pro Text', 'Lato', sans-serif;
-  font-size: var(--fs-body);
+  font-size: var(--fs-read);
   line-height: 1.4;
   padding: var(--sp-2) var(--sp-3);
   border-radius: var(--r-md) var(--r-md) var(--r-md) 4px;
@@ -390,14 +391,14 @@ footer {
   background: #007AFF;
   color: var(--bg);
   font-family: -apple-system, 'SF Pro Text', 'Lato', sans-serif;
-  font-size: var(--fs-body);
+  font-size: var(--fs-read);
   font-weight: var(--fw-regular);
   border-radius: var(--r-md) var(--r-md) var(--r-md) 4px;
 }
 /* timestamp above first bubble */
 .chat-timestamp {
   text-align: center;
-  font-size: var(--fs-body);
+  font-size: var(--fs-xs);
   color: var(--ink3);
   font-family: -apple-system, 'SF Pro Text', sans-serif;
   margin-bottom: var(--sp-2);
@@ -446,7 +447,7 @@ footer {
   border: 1px solid var(--rule);
 }
 .gp-header {
-  background: linear-gradient(135deg, var(--accent) 0%, #C4566A 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 75%, var(--bg)) 100%);
   padding: var(--sp-3) var(--sp-4) var(--sp-3);
   display: flex;
   align-items: center;
@@ -846,11 +847,11 @@ footer {
 
 .cs-title {
   font-family: 'Nunito', sans-serif;
-  font-size: clamp(32px, 5vw, var(--fs-h1));
+  font-size: clamp(30px, 6vw, var(--fs-h1));
   font-weight: var(--fw-bold);
   color: var(--ink);
   line-height: 1.05;
-  letter-spacing: -1.5px;
+  letter-spacing: var(--ls-tight);
   margin-bottom: var(--sp-5);
 }
 
@@ -938,20 +939,21 @@ footer {
   margin-bottom: var(--sp-3);
 }
 .cs-section-sub {
-  font-family: 'Lato', sans-serif;
-  font-size: var(--fs-h2);
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(20px, 3.6vw, 22px);
   font-weight: var(--fw-bold);
-  line-height: 1.2;
-  letter-spacing: -0.5px;
+  line-height: var(--lh-tight);
+  letter-spacing: 0;
   color: var(--ink);
   margin-bottom: var(--sp-4);
 }
+.cs-section-sub { white-space: pre-line; } /* lets a subhead hold numbered lines (\n) */
 .cs-section-sub:empty { display: none; }
 
 .cs-section p {
   font-size: var(--fs-body);
   color: var(--ink2);
-  line-height: 1.85;
+  line-height: var(--lh-body);
 }
 .cs-section p + p { margin-top: var(--sp-4); }
 
@@ -979,6 +981,11 @@ footer {
 }
 .cs-experience-title h3 {
   margin-bottom: 0;
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(22px, 4vw, var(--fs-h3));
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  color: var(--accent);
 }
 .cs-experience-title:focus-visible {
   outline: 2px solid var(--accent);
@@ -1259,7 +1266,7 @@ footer {
 }
 .cs-rules-sec p {
   font-size: var(--fs-sm);
-  line-height: 1.6;
+  line-height: var(--lh-body);
   color: var(--ink2);
   margin: 0;
 }
@@ -1277,7 +1284,7 @@ footer {
   position: relative;
   padding-left: var(--sp-6);
   font-size: var(--fs-sm);
-  line-height: 1.55;
+  line-height: var(--lh-body);
   color: var(--ink2);
 }
 .cs-rules-steps li::before {
@@ -1309,7 +1316,7 @@ footer {
   position: relative;
   padding-left: var(--sp-5);
   font-size: var(--fs-sm);
-  line-height: 1.55;
+  line-height: var(--lh-body);
   color: var(--ink2);
 }
 .cs-rules-plain li::before {
@@ -1328,7 +1335,7 @@ footer {
 .cs-rules-lose-line {
   margin: 0;
   font-size: var(--fs-sm);
-  line-height: 1.6;
+  line-height: var(--lh-body);
   color: var(--ink2);
 }
 .cs-rules-or {
@@ -1409,24 +1416,24 @@ footer {
   flex-shrink: 0;
   min-width: 20px;
   padding-top: 1px;
-  font-size: var(--fs-body);
-  line-height: 1.5;
+  font-size: var(--fs-h4);
+  line-height: var(--lh-snug);
   color: var(--accent);
 }
 .cs-insight-body { flex: 1; min-width: 0; }
 .cs-insight-q {
   font-family: 'Nunito', sans-serif;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   font-weight: var(--fw-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--ls-label);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink);
-  line-height: 1.5;
+  line-height: var(--lh-snug);
 }
 .cs-insight-a {
   font-size: var(--fs-body);
   color: var(--ink2);
-  line-height: 1.6;
+  line-height: var(--lh-body);
   margin-top: var(--sp-1);
 }
 .cs-research-visual {
@@ -1553,7 +1560,7 @@ footer {
 .cs-idea-fig-caption {
   margin: var(--sp-2) 0 0;
   font-size: var(--fs-sm);
-  line-height: 1.65;
+  line-height: var(--lh-body);
   color: var(--ink3);
   font-weight: var(--fw-regular);
   text-align: center;
@@ -1588,22 +1595,23 @@ footer {
 }
 .cs-idea-num {
   font-family: 'Nunito', sans-serif;
-  font-size: var(--fs-body);
+  font-size: var(--fs-h4);
   font-weight: var(--fw-bold);
   color: var(--accent);
-  letter-spacing: .08em;
+  letter-spacing: 0;
   min-width: 24px;
+  line-height: var(--lh-snug);
 }
 .cs-idea-title {
   flex: 1;
   min-width: 0;
   font-family: 'Nunito', sans-serif;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--ink);
-  line-height: 1.35;
+  line-height: var(--lh-snug);
 }
 .cs-idea-detail {
   display: flex;
@@ -1614,7 +1622,7 @@ footer {
 .cs-idea-text {
   font-size: var(--fs-body);
   color: var(--ink2);
-  line-height: 1.65;
+  line-height: var(--lh-body);
 }
 .cs-idea-progress {
   font-size: var(--fs-body);
@@ -1647,7 +1655,7 @@ footer {
   position: relative;
   padding-left: var(--sp-6);
   font-size: var(--fs-body);
-  line-height: 1.6;
+  line-height: var(--lh-body);
   color: var(--ink2);
 }
 .cs-idea-tradeoffs li::before {
@@ -1663,29 +1671,31 @@ footer {
 .cs-idea-tradeoffs li.cs-to-pro::before { content: '+'; color: var(--success); }
 .cs-idea-tradeoffs li.cs-to-con::before { content: '–'; color: var(--accent2); }
 
-/* ── HMW BLOCK ── */
+/* ── HMW BLOCK (pull-quote) ── */
 .cs-hmw {
   margin-top: var(--sp-5);
-  padding: var(--sp-4) var(--sp-5);
-  border-left: 3px solid var(--ink3);
-  background: transparent;
-  border-radius: 0;
+  padding: var(--sp-5);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: var(--accent-tint);
 }
 .cs-hmw-label {
-  margin-right: var(--sp-2);
+  display: block;
+  margin: 0 0 var(--sp-2);
 }
 #case-study .cs-hmw p {
-  display: inline;
   margin: 0;
-  font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink3);
-  line-height: 1.7;
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(18px, 3.8vw, 20px);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
   font-style: normal;
+  text-wrap: pretty;
 }
-
+#case-study .cs-hmw p::first-letter { text-transform: uppercase; }
 .cs-hmw p strong {
   font-weight: var(--fw-bold);
   font-style: normal;
@@ -1878,12 +1888,13 @@ footer {
 }
 .cs-flow-title {
   font-family: 'Nunito', sans-serif;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--ink);
   margin-bottom: var(--sp-2);
+  line-height: var(--lh-snug);
 }
 .cs-flow-title::before {
   content: '➔';
@@ -1921,7 +1932,7 @@ footer {
 .cs-flow-body {
   font-size: var(--fs-body);
   color: var(--ink2);
-  line-height: 1.65;
+  line-height: var(--lh-body);
 }
 .cs-flow-img {
   width: 220px;
@@ -1962,12 +1973,13 @@ footer {
 }
 .cs-takeaway-title {
   font-family: 'Nunito', sans-serif;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--ink);
   margin-bottom: var(--sp-2);
+  line-height: var(--lh-snug);
 }
 .cs-takeaway-title::before {
   content: '✦';
@@ -1978,7 +1990,7 @@ footer {
 .cs-takeaway-body {
   font-size: var(--fs-body);
   color: var(--ink2);
-  line-height: 1.6;
+  line-height: var(--lh-body);
   font-weight: var(--fw-regular);
 }
 
@@ -2003,7 +2015,7 @@ footer {
   margin: 0;
   font-size: var(--fs-body);
   color: var(--ink);
-  line-height: 1.6;
+  line-height: var(--lh-body);
 }
 .cs-recognition-highlight {
   font-weight: var(--fw-bold);
@@ -2065,8 +2077,11 @@ footer {
 .cs-finding-title {
   font-family: 'Nunito', sans-serif;
   font-size: var(--fs-body);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-bold);
   color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: var(--lh-snug);
 }
 .cs-finding-body {
   padding: 0 var(--sp-4) var(--sp-1);
@@ -2093,7 +2108,7 @@ footer {
 #case-study .cs-finding-row p {
   font-size: var(--fs-body);
   color: var(--ink2);
-  line-height: 1.6;
+  line-height: var(--lh-body);
   margin: 0;
 }
 
@@ -2157,14 +2172,16 @@ footer {
 .cs-changelog-title {
   font-family: 'Nunito', sans-serif;
   font-size: var(--fs-body);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-bold);
   color: var(--ink);
-  line-height: 1.3;
+  line-height: var(--lh-snug);
+  text-transform: none;
+  letter-spacing: 0;
 }
 .cs-changelog-body {
   font-size: var(--fs-body);
   color: var(--ink2);
-  line-height: 1.55;
+  line-height: var(--lh-body);
 }
 @media (max-width: 480px) {
   .cs-changelog { grid-template-columns: 1fr 1fr; }
@@ -2272,16 +2289,16 @@ footer {
 .cs-pv-img .cs-pv-tabs { margin: 0; }
 
 /* preview modal: larger type for readability */
-.cs-pv-title { font-size: var(--fs-h2); line-height: 1.2; }
-.cs-pv-sub { font-size: var(--fs-body); }
-.cs-pv-did, .cs-pv-impact { font-size: var(--fs-body); line-height: 1.65; }
+.cs-pv-title { font-size: var(--fs-h3); line-height: 1.2; }
+.cs-pv-sub { font-size: var(--fs-sm); }
+.cs-pv-did, .cs-pv-impact { font-size: var(--fs-read); line-height: 1.6; }
 .cs-pv-label { margin-top: var(--sp-5);  }
 .cs-pv-tab { font-size: var(--fs-sm); padding: var(--sp-2) var(--sp-4); }
-.cs-pv-more { font-size: var(--fs-body); padding: var(--sp-3) var(--sp-5); }
+.cs-pv-more { font-size: var(--fs-sm); padding: var(--sp-3) var(--sp-5); }
 .cs-preview-panel .cs-rules-close { width: 40px; height: 40px; font-size: 24px; }
 @media (max-width: 640px) {
-  .cs-pv-title { font-size: var(--fs-h3); }
-  .cs-pv-did, .cs-pv-impact { font-size: var(--fs-body); }
+  .cs-pv-title { font-size: var(--fs-h4); }
+  .cs-pv-did, .cs-pv-impact { font-size: var(--fs-sm); }
 }
 
 /* work hover cards: identical size regardless of copy length */
@@ -2343,4 +2360,51 @@ footer {
 }
 @media (min-width: 641px) {
   .cs-pv-img img { flex: 1 1 0; height: 0; min-height: 0; }
+}
+
+/* ── MVP SECTION (Mentorship "Defining the MVP") ── */
+.cs-mvp { margin-top: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-5); }
+.cs-mvp-heading {
+  font-family: 'Nunito', sans-serif;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+  color: var(--ink);
+  margin-top: var(--sp-5);
+}
+.cs-mvp-features, .cs-mvp-phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+.cs-mvp-compare { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-3); }
+.cs-mvp-card, .cs-mvp-option, .cs-mvp-phase {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.cs-mvp-option.is-selected, .cs-mvp-phase.is-mvp { border-color: var(--accent); background: var(--accent-tint); }
+.cs-mvp-num { font-family: 'Nunito', sans-serif; font-weight: var(--fw-bold); font-size: var(--fs-sm); color: var(--accent); }
+.cs-mvp-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+  color: var(--ink);
+}
+.cs-mvp-card p, .cs-mvp-phase p, .cs-mvp-note { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--ink2); }
+.cs-mvp-phase-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.cs-idea-tradeoffs-list { list-style: none; display: flex; flex-direction: column; gap: var(--sp-2); }
+.cs-idea-tradeoffs-list li {
+  position: relative;
+  padding-left: var(--sp-6);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink2);
+}
+.cs-idea-tradeoffs-list li::before { position: absolute; left: 4px; top: -1px; font-weight: var(--fw-bold); font-size: 22px; line-height: 1.4; }
+.cs-idea-tradeoffs-list li.cs-to-pro::before { content: '+'; color: var(--success); }
+.cs-idea-tradeoffs-list li.cs-to-con::before { content: '–'; color: var(--accent2); }
+@media (max-width: 640px) {
+  .cs-mvp-features, .cs-mvp-phases, .cs-mvp-compare { grid-template-columns: 1fr; }
 }

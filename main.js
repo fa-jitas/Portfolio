@@ -583,6 +583,7 @@ const cases = [
     emoji: '🤝', bg: '#EAF4F0',
     heroImg: 'images_mp/hero.png',
     slug: 'mentorship-platform',
+    hmwFirst: true,
     label: 'Product Design · UX Research · 2026',
     title: 'UCSC MS HCI Mentorship Platform',
     roleHighlight: 'Product Manager',
@@ -601,24 +602,55 @@ const cases = [
     tools: ['Figma', 'Figma MCP', 'Claude Code', 'VS Code', 'GitHub'],
     subheads: {
       intro: 'A platform that automates mentor–mentee matching while ensuring every mentee gets a mentor that fits their goals.',
-      problem: 'The chair manages 30 forms each semester while verifying 50 mentors one at a time.',
-      research: 'Mentor and mentee information was missing or out-of-date.',
-      ideation: 'Two ways to reduce the amount of time spent on filling in a profile.',
-      solution: 'People import their information to fill out their profile.',
+      problem: '1. The program chair manages 30 forms each semester while verifying information from 50 mentors by hand one at a time.\n2. Mentorship lost momentum quickly due to lack of connection',
+      research: 'Mentorship pairs lost momentum and mentees blamed the matches which led to high drop-off rates.',
+      ideation: 'I wrote a PRD with one north star: no more than 25% should need to be reassigned.',
+      solution: 'The chair and admin reviews every suggested match before it gets published to mentors and mentees.',
       reflection: 'Designing within technical constraints',
     },
     overview: 'The mentor coalition matches UX and HCI professionals from industry and non-profits with students in UC Santa Cruz\'s HCI master\'s program. This case study covers my role as a product manager. I led Phase 1 by writing the PRD, setting the success metrics, and shaping mentor and mentee onboarding and the admin dashboard around the matching algorithm, while managing two design teams and two developers.',
-    hmw: 'Collect mentor and mentee information in a way that stays accurate and can be updated?',
-    problem: 'The chair matches mentors and mentees by hand. Mentors never fill out a form at all, so their background has to be looked up on LinkedIn one at a time, around 50 of them. Mentees do submit a form, but by the time matching happens they often don\'t remember what they wrote, and there\'s no way for them to go back and update it.<br><br>The chair ends up matching people based on <span class="cs-highlight">information nobody can confirm is still accurate</span>.',
+    hmw: 'How might we match mentors and mentees that grow into lasting mentorships by creating an intake process that is easy to manage for the chair of the program, and reflects the up to date information from mentors and mentees?',
+    problem: 'The chair matches mentors and mentees by hand. Mentees submit a form with their basic information, but by matching time they often don\'t remember what they wrote, and there\'s no way to update it. Mentors never fill out a form, so their backgrounds are looked up on LinkedIn one by one.',
     problemVisual: { src: 'images_mp/userflow.png', alt: 'User flow of the chair\'s current by-hand matching process.' },
-    research: 'We interviewed mentors and mentees, ran affinity mapping across both groups, mapped the chair\'s current process, and looked at how other platforms handle onboarding.',
+    research: 'In our survey, 100% of mentees said momentum was hard to keep going, and 67% asked for better mentor matching. One described running out of things to talk about until the relationship "fizzled out."<br><br>We surveyed mentees, interviewed mentors and mentees, and used affinity mapping to find patterns across both groups. To understand the process itself, we mapped how the chair matches people today and reviewed how other mentorship platforms handle onboarding.',
     insights: [
-      { q: 'Mentors never submitted anything', a: 'Their background had to be gathered from LinkedIn by hand.' },
-      { q: 'Mentees couldn\'t remember or change what they wrote', a: 'The form was filled out months before matching, and there was no way to go back and update it.' },
-      { q: 'Career misalignment led to drop-off', a: 'Mentees were more likely to leave when their mentor\'s career path or specialty didn\'t align with theirs.' },
-      { q: 'Every platform we looked at offered import', a: 'None of them asked people to type their background from scratch.' },
-    ],
-    researchVisual: { src: 'images_mp/affinitymap.png', label: 'Affinity map from the mentor and mentee interviews' },
+      { q: 'Mentors never submitted a form and their information was used from LinkedIn.' },
+      { q: 'Mentees couldn\'t update their answers that reflect their interests and growth areas.' },
+      { q: 'Mentors struggled to connect with mentees they had little in common with, and mentees dropped off when career paths didn\'t align.' },
+    ],    researchVisual: { src: 'images_mp/affinitymap.png', label: 'Affinity map from the mentor and mentee interviews' },
+    ideationTitle: 'Defining the MVP',
+    mvp: {
+      intro: 'Given our nine-week timeline, I prioritized three core features:',
+      features: [
+        { title: 'Standardized intake', body: 'Collect consistent participant information.' },
+        { title: 'Automated matching', body: 'Generate matches with clear explanations.' },
+        { title: 'Match dashboard', body: 'Allow participants to view their matches.' },
+      ],
+      algorithmTitle: 'Choosing the matching algorithm',
+      options: [
+        { status: 'Selected', title: 'Rule-based matching', selected: true, points: [
+          { type: 'pro', text: 'Predictable results' },
+          { type: 'pro', text: 'Transparent scoring' },
+          { type: 'pro', text: 'Easier to implement and validate' },
+          { type: 'con', text: 'Less flexible' },
+        ] },
+        { status: 'Deferred', title: 'AI-based matching', points: [
+          { type: 'pro', text: 'More nuanced recommendations' },
+          { type: 'pro', text: 'Flexible matching criteria' },
+          { type: 'con', text: 'Harder to explain and validate' },
+          { type: 'con', text: 'Additional testing required' },
+        ] },
+      ],
+      algorithmNote: 'I chose rule-based matching for its transparency and implementation feasibility. It also established a baseline for evaluating AI-based matching in future phases.',
+      phasesTitle: 'Prioritizing features',
+      phases: [
+        { label: 'Phase 1', tag: 'MVP', title: 'Complete the first mentorship cycle', body: 'Intake, matching, and dashboards.' },
+        { label: 'Phase 2', title: 'Support ongoing mentorships', body: 'Returning and additional mentors, messaging, scheduling, availability, and pods.' },
+        { label: 'Phases 3–4', title: 'Improve engagement', body: 'Video introductions and mentorship resources.' },
+      ],
+      capacityTitle: 'Managing engineering capacity',
+      capacity: 'To meet our deadline, designers used AI-assisted coding to build the frontend while developers focused on the backend and matching algorithm. I also audited the design system and admin dashboard to maintain consistency across teams.',
+    },
     process: 'The audio/video feature was asked for by the chair, who wanted it in the onboarding flow. I thought about using it as an intake method, but recording yourself early in the user flow is uncomfortable and speech can be hard to turn into profile fields.<br><br>Instead of dropping the audio/video feature, I suggested using it after a match is made: a short intro recording between mentor and mentee.',
     steps: [
       {
@@ -640,17 +672,16 @@ const cases = [
         ],
       },
     ],
-    outcome: 'Users choose to import from an existing resume or LinkedIn profile, or fill it out manually. Importing fills the relevant fields automatically.',
+    outcome: 'For mentors and mentees, they get to complete a short onboarding, and onboarding only asks what the algorithm needs. After mentorship matching is published, it is displayed in their dashboard. Mentors and mentees are able to edit their profile, so their information stays up to date for the next mentorship matching round.<br><br>Each match generated by the algorithm shows a score and a simple explanation, like “you both picked UX research.” The chair and admin can swap or pin any pair, and the tool flags weak or missing matches. Sensitive details or identity stay disclosed to admin unless mentors and mentees prefer to make it public.',
     flowsStyle: 'flows-centered',
     flows: [
       { title: 'Import says what it will take before it takes it', body: 'Before connecting, people see which fields will be filled and what won\'t be touched. The import is scoped to what the profile needs rather than everything the source has.', img: 'images_mp/ucscfinalsuccess.gif', alt: 'A pre-import screen listing the profile fields that will be filled and the ones that stay untouched.' },
       { title: 'Designing for Edge Cases', body: 'Designed an error screen for failed resume uploads, allowing users to retry or fill out their profile manually', img: 'images_mp/ucscfinalerror.gif', alt: 'An error screen shown when a resume upload fails, with options to retry or fill out the profile manually.' },
     ],
-    reflection: 'This project taught me how to balance user experience with technical feasibility and development resources. I explored different ways to import profile information and refined the onboarding experience based on what our team could realistically implement.',
     takeaways: [
-      { title: 'What I\'d change', body: 'Validate the updated onboarding UI through usability testing, particularly whether users understand the two profile completion options and their selected states.' },
-      { title: 'What\'s still open', body: 'Resume importing depends on how accurately information can be extracted and populated into profile fields. Users may still need to review or manually enter missing information.' },
-      { title: 'Where this goes next', body: 'Continue refining the onboarding flow and explore introducing the chair\'s proposed audio feature after matching, rather than during initial profile setup.' },
+      { title: 'What I learned', body: 'I learned to consider both user needs and algorithm requirements early in the design process. Involving developers from the start helps identify technical constraints and prevent rework.' },
+      { title: 'What I\'d change', body: 'I\'d document why the chair reassigns matches to inform future adjustments to the scoring weights.' },
+      { title: 'What\'s still open', body: 'We\'re A/B testing which information should be required during onboarding versus collected later through the dashboard.' },
     ],
   },
 ];
@@ -776,6 +807,12 @@ function openCase(i, push = true) {
     hmwEl.style.display = '';
   } else { hmwEl.style.display = 'none'; }
   cs.querySelector('.cs-problem p').innerHTML = p.problem;
+  // default order is paragraph, image, HMW; hmwFirst puts the HMW above the image
+  const pvEl = cs.querySelector('.cs-problem-visual');
+  if (pvEl && hmwEl) {
+    if (p.hmwFirst) pvEl.before(hmwEl);
+    else pvEl.after(hmwEl);
+  }
 
   const problemVisualEl = cs.querySelector('.cs-problem-visual');
   if (problemVisualEl) {
@@ -802,7 +839,7 @@ function openCase(i, push = true) {
     }
   }
 
-  cs.querySelector('.cs-research p').textContent = p.research;
+  cs.querySelector('.cs-research p').innerHTML = p.research;
 
   const insightData = p.insights || [];
   const insightsLabel = cs.querySelector('.cs-insights-label');
@@ -848,11 +885,46 @@ function openCase(i, push = true) {
   }
 
   const ideationIntro = cs.querySelector('.cs-ideation-intro');
-  if (ideationIntro) ideationIntro.innerHTML = p.process || '';
-  const ideaListEl = cs.querySelector('.cs-idea-list');
-  const stepData = p.steps || [];
   const ideationSection = document.getElementById('cs-ideation');
-  if (stepData.length && ideaListEl) {
+  const ideaListEl = cs.querySelector('.cs-idea-list, .cs-mvp');
+  const ideationHeading = ideationSection && ideationSection.querySelector('h3');
+  const ideationNav = cs.querySelector('.cs-sidenav [data-target="cs-ideation"]');
+  const ideationTitle = p.ideationTitle || 'Ideation';
+  if (ideationHeading) ideationHeading.textContent = ideationTitle;
+  if (ideationNav) ideationNav.textContent = ideationTitle;
+  if (ideationIntro) ideationIntro.innerHTML = (p.mvp ? p.mvp.intro : p.process) || '';
+  if (ideaListEl) ideaListEl.className = p.mvp ? 'cs-mvp' : 'cs-idea-list';
+  const stepData = p.steps || [];
+  if (p.mvp && ideaListEl) {
+    const v = p.mvp;
+    ideaListEl.innerHTML = `
+      <div class="cs-mvp-features">${v.features.map((f, n) => `
+        <div class="cs-mvp-card">
+          <span class="cs-mvp-num">0${n + 1}</span>
+          <h4 class="cs-mvp-title">${f.title}</h4>
+          <p>${f.body}</p>
+        </div>`).join('')}</div>
+      <h4 class="cs-mvp-heading">${v.algorithmTitle}</h4>
+      <div class="cs-mvp-compare">${v.options.map(o => `
+        <div class="cs-mvp-option${o.selected ? ' is-selected' : ''}">
+          <span class="eyebrow cs-mvp-status">${o.status}</span>
+          <h4 class="cs-mvp-title">${o.title}</h4>
+          <ul class="cs-idea-tradeoffs-list">${o.points.map(t => `<li class="${t.type === 'pro' ? 'cs-to-pro' : 'cs-to-con'}">${t.text}</li>`).join('')}</ul>
+        </div>`).join('')}</div>
+      <p class="cs-mvp-note">${v.algorithmNote}</p>
+      <h4 class="cs-mvp-heading">${v.phasesTitle}</h4>
+      <div class="cs-mvp-phases">${v.phases.map(ph => `
+        <div class="cs-mvp-phase${ph.tag ? ' is-mvp' : ''}">
+          <div class="cs-mvp-phase-top"><span class="eyebrow">${ph.label}</span>${ph.tag ? `<span class="chip cs-mvp-tag">${ph.tag}</span>` : ''}</div>
+          <h4 class="cs-mvp-title">${ph.title}</h4>
+          <p>${ph.body}</p>
+        </div>`).join('')}</div>
+      <h4 class="cs-mvp-heading">${v.capacityTitle}</h4>
+      <p class="cs-mvp-note">${v.capacity}</p>`;
+    const trailEl = cs.querySelector('.cs-idea-trail');
+    if (trailEl) trailEl.innerHTML = '';
+    if (ideationSection) ideationSection.style.display = '';
+  } else if (stepData.length && ideaListEl) {
     ideaListEl.innerHTML = stepData.map((s, idx) => {
       const rawImgs = s.imgs || (s.img ? [s.img] : []);
       const imgItems = rawImgs.map(it => typeof it === 'string' ? { src: it, label: '' } : it);
@@ -903,7 +975,7 @@ function openCase(i, push = true) {
     ideationSection.style.display = 'none';
   }
 
-  cs.querySelector('.cs-solution p').textContent = p.outcome;
+  cs.querySelector('.cs-solution p').innerHTML = p.outcome;
   const flowsEl = cs.querySelector('.cs-flows');
   flowsEl.className = 'cs-flows' + (p.flowsStyle ? ' ' + p.flowsStyle : '');
   flowsEl.innerHTML = '';
@@ -1173,7 +1245,7 @@ function openCase(i, push = true) {
       grSec.id = 'cs-glasses-research';
       grSec.className = 'cs-section cs-dynamic-section';
       grSec.innerHTML = `
-        <h3 class="eyebrow">Research</h3>
+        <h3 class="eyebrow">User Research</h3>
         <div class="cs-section-sub">${gr.subhead}</div>
         <p>${gr.body}</p>
         ${(gr.insights && gr.insights.length) ? `
@@ -1208,7 +1280,7 @@ function openCase(i, push = true) {
       grNav.className = 'cs-nav-link cs-nav-sub';
       grNav.setAttribute('data-target', 'cs-glasses-research');
       grNav.setAttribute('data-dynamic', '1');
-      grNav.textContent = 'Research';
+      grNav.textContent = 'User Research';
       lastGlassesNav.insertAdjacentElement('afterend', grNav);
 
       lastGlassesSec = grSec;
